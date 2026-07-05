@@ -11,12 +11,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   *{ margin:0; padding:0; box-sizing:border-box; }
-  body{ font-family:'JetBrains Mono',monospace; color:#1a1a1a; background:#fff; line-height:1.55; padding:32px 22px; max-width:840px; margin:0 auto; }
+  /* metric-matched fallbacks — same values as styles.css; keep in sync */
+  @font-face{ font-family:'Anton Fallback'; src:local('Arial');
+    size-adjust:103.76%; ascent-override:113.36%; descent-override:31.72%; line-gap-override:0%; }
+  @font-face{ font-family:'JetBrains Mono Fallback'; src:local('Courier New');
+    size-adjust:100%; ascent-override:102.02%; descent-override:30%; line-gap-override:0%; }
+  body{ font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace; color:#1a1a1a; background:#fff; line-height:1.55; padding:32px 22px; max-width:840px; margin:0 auto; }
   .r-head{ display:flex; align-items:center; gap:16px; border-bottom:3px solid #ff5b29; padding-bottom:16px; margin-bottom:22px; flex-wrap:wrap; }
   .r-head img{ height:46px; width:auto; display:block; }
   .r-head .meta{ font-size:12px; color:#555; }
-  h1{ font-family:'Anton',sans-serif; font-weight:400; font-size:30px; margin:26px 0 6px; color:#ff5b29; letter-spacing:.5px; }
-  h2{ font-family:'Anton',sans-serif; font-weight:400; font-size:21px; margin:26px 0 8px; color:#ff5b29; letter-spacing:.5px; }
+  h1{ font-family:'Anton','Anton Fallback',sans-serif; font-weight:400; font-size:30px; margin:26px 0 6px; color:#ff5b29; letter-spacing:.5px; }
+  h2{ font-family:'Anton','Anton Fallback',sans-serif; font-weight:400; font-size:21px; margin:26px 0 8px; color:#ff5b29; letter-spacing:.5px; }
   p{ font-size:14px; margin-bottom:10px; }
   .release{ background:#fdf1ec; border-left:4px solid #ff5b29; padding:14px 16px; border-radius:0 8px 8px 0; }
   .hint{ font-size:12px; color:#555; }
@@ -35,7 +40,7 @@
 </head>
 <body>
   <div class="r-head">
-    <img src="assets/img/logo-horizontal.png" alt="Riot! Riot!">
+    <img src="assets/img/logo-horizontal.png" alt="Riot! Riot!" width="798" height="159">
     <div class="meta">Press Kit · Material de Divulgação · Paramore Cover · Florianópolis/SC<br>
       Contato: bandariotfloripa@gmail.com · (48) 99903-0613 · @riotriot.oficial</div>
   </div>

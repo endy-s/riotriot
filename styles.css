@@ -1,10 +1,16 @@
 * { margin:0; padding:0; box-sizing:border-box; }
+/* Metric-matched local fallbacks: same box as the webfonts, so the swap-in causes no layout shift (CLS).
+   Values computed from the actual font files (fontaine method) — recompute if the Google Fonts version changes. */
+@font-face{ font-family:'Anton Fallback'; src:local('Arial');
+  size-adjust:103.76%; ascent-override:113.36%; descent-override:31.72%; line-gap-override:0%; }
+@font-face{ font-family:'JetBrains Mono Fallback'; src:local('Courier New');
+  size-adjust:100%; ascent-override:102.02%; descent-override:30%; line-gap-override:0%; }
 :root{
   --orange:#ff5b29; --lilac:#d9a8ff; --cream:#ece6d8; --ink:#1a1a1a;
   --maxw:1040px;
 }
 html{ scroll-behavior:smooth; scroll-padding-top:70px; }
-body{ font-family:'JetBrains Mono',monospace; color:#fff; background:var(--ink); line-height:1.6; }
+body{ font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace; color:#fff; background:var(--ink); line-height:1.6; }
 img{ max-width:100%; display:block; }
 a{ color:inherit; }
 
@@ -16,7 +22,7 @@ a{ color:inherit; }
 .band-cream{ background:var(--cream); color:var(--ink); }
 .band-orange{ background:var(--orange); color:#000; }
 
-.kicker{ font-family:'Anton',sans-serif; font-weight:400; color:var(--orange); font-size:clamp(34px,7vw,52px);
+.kicker{ font-family:'Anton','Anton Fallback',sans-serif; font-weight:400; color:var(--orange); font-size:clamp(34px,7vw,52px);
   text-align:center; margin-bottom:24px; line-height:1; }
 .band-cream .kicker{ color:var(--ink); }
 .band-orange .kicker{ color:#000; }
@@ -86,7 +92,7 @@ a{ color:inherit; }
 .m-photo-link:hover img{ transform:translate(-3px,-3px); box-shadow:10px 10px 0 var(--lilac); }
 .m-photo-soon{ width:95%; max-width:none; margin:0 auto; aspect-ratio:3/4; border:3px solid #fff; box-shadow:4px 4px 0 rgba(0,0,0,.25);
   background:var(--ink); color:var(--orange); display:flex; align-items:center; justify-content:center;
-  text-align:center; font-family:'Anton',sans-serif; font-size:clamp(18px,2.4vw,24px); line-height:1.05; letter-spacing:1px; }
+  text-align:center; font-family:'Anton','Anton Fallback',sans-serif; font-size:clamp(18px,2.4vw,24px); line-height:1.05; letter-spacing:1px; }
 .m-name{ display:inline-block; background:#000; color:#fff; font-size:17px; padding:3px 10px; margin-top:12px; }
 .m-role{ display:inline-block; background:var(--orange); color:#000; font-size:12px; font-weight:700; padding:3px 10px; margin:6px 0 8px; }
 .m-bio{ font-size:13px; line-height:1.55; color:#222; }
@@ -95,11 +101,11 @@ a{ color:inherit; }
 /* full set list page (/repertorio) */
 .setlist{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:26px 22px; margin-top:22px; }
 .setlist-group ul{ list-style:none; }
-.setlist-h{ font-family:'Anton',sans-serif; font-weight:400; color:#f0ece2; font-size:clamp(22px,4vw,28px);
+.setlist-h{ font-family:'Anton','Anton Fallback',sans-serif; font-weight:400; color:#f0ece2; font-size:clamp(22px,4vw,28px);
   letter-spacing:1px; text-align:center; margin:40px 0 0; }
-.setlist-album{ font-family:'Anton',sans-serif; font-weight:400; color:var(--orange);
+.setlist-album{ font-family:'Anton','Anton Fallback',sans-serif; font-weight:400; color:var(--orange);
   font-size:19px; line-height:1.2; letter-spacing:.5px; margin-bottom:8px; }
-.setlist-year{ font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; color:#8f887a; letter-spacing:1px; margin-left:6px; }
+.setlist-year{ font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace; font-size:11px; font-weight:700; color:#8f887a; letter-spacing:1px; margin-left:6px; }
 .setlist li{ font-size:14px; padding:5px 0; border-bottom:1px solid #333; color:#cfc8b8; }
 .setlist-note{ font-size:11px; color:#8f887a; margin-left:6px; letter-spacing:.5px; }
 .set-format{ text-align:center; margin-top:26px; font-size:13px; color:var(--lilac); letter-spacing:.5px; }
@@ -128,7 +134,7 @@ a{ color:inherit; }
 .plot-img[hidden]{ display:none; }
 .plot-switch{ display:flex; width:max-content; max-width:100%; margin:16px auto 14px;
   border:2px solid var(--orange); border-radius:9px; overflow:hidden; }
-.seg{ background:transparent; color:#f0ece2; border:none; font-family:'JetBrains Mono',monospace;
+.seg{ background:transparent; color:#f0ece2; border:none; font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;
   font-size:13px; font-weight:700; letter-spacing:1px; padding:10px 22px; cursor:pointer; transition:background .15s; }
 .seg:not(.active):hover{ background:rgba(255,91,41,.18); }
 .seg.active{ background:var(--orange); color:#000; }
