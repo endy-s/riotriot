@@ -30,7 +30,7 @@ python3 -m http.server 8000      # from repo root
 
 ## Sections (top → bottom, single scroll page)
 Hero · A Banda · Membros · Repertório & Som (set list by album/era + Spotify embed) · Ao Vivo (photo gallery + lightbox) · Técnico/Produção (stage-plot toggle + input list) · FAQ (native `<details>` accordion, zero JS) · Contato (emoji icons + WhatsApp button with pre-filled `?text=` quote message).
-- **Set list** (`.setlist` grid) is derived from the band's own Spotify playlist (40 songs; Paramore by album + "Singles & Trilhas" + "Clássicos do Emo"). Album attribution was verified — note Renegade/Decode/Monster are non-album singles/soundtracks, NOT from the 2013 self-titled album. Show duration facts (1h–3h a combinar) come from the rider.
+- **Set list** (`.setlist` grid) is derived from the band's own Spotify playlist and shows just **two groups**: "Paramore" (multi-column `ul.setlist-cols`, playlist order) and "Clássicos do Emo" (artist tags in `.setlist-note`). **NO album headers/years/soundtrack notes** — Endy explicitly cut them as too noisy (2026-07-05). Song count is stated as **"40+"**, never an exact number — the playlist auto-updates as the band learns songs. Show duration facts (1h–3h a combinar) come from the rider.
 - **JSON-LD** in `<head>`: `@graph` [MusicGroup, FAQPage]. Deliberately NO `member` list (avoids staleness on roster changes). FAQPage answers MUST mirror the visible FAQ text 1:1 (Google requirement) — edit both together.
 
 ## Images / assets — conventions
