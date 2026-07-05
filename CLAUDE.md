@@ -29,7 +29,9 @@ python3 -m http.server 8000      # from repo root
 - Section titles use `.kicker` with **`font-weight:400`** — Anton is single-weight; adding bold faux-bolds it (looks heavy/distorted). Keep 400.
 
 ## Sections (top → bottom, single scroll page)
-Hero · A Banda · Membros · Repertório & Som (Spotify embed) · Ao Vivo (photo gallery + lightbox) · Técnico/Produção (stage-plot toggle + input list) · Contato (emoji icons + WhatsApp button).
+Hero · A Banda · Membros · Repertório & Som (set list by album/era + Spotify embed) · Ao Vivo (photo gallery + lightbox) · Técnico/Produção (stage-plot toggle + input list) · FAQ (native `<details>` accordion, zero JS) · Contato (emoji icons + WhatsApp button with pre-filled `?text=` quote message).
+- **Set list** (`.setlist` grid) is derived from the band's own Spotify playlist (40 songs; Paramore by album + "Singles & Trilhas" + "Clássicos do Emo"). Album attribution was verified — note Renegade/Decode/Monster are non-album singles/soundtracks, NOT from the 2013 self-titled album. Show duration facts (1h–3h a combinar) come from the rider.
+- **JSON-LD** in `<head>`: `@graph` [MusicGroup, FAQPage]. Deliberately NO `member` list (avoids staleness on roster changes). FAQPage answers MUST mirror the visible FAQ text 1:1 (Google requirement) — edit both together.
 
 ## Images / assets — conventions
 - **All photos are pre-graded B&W** (delivered that way). There is **NO CSS `grayscale` filter** anymore — it was removed because a CSS `filter` also desaturates an element's `box-shadow` (it was graying the lilac member-photo shadow). Don't re-add grayscale; grade images at the source instead.
@@ -53,6 +55,7 @@ Photos come from the **drive-agent** over the local agent-bus (this session regi
 - When Endy is "batching", **stage locally (commit, no push)** and only `git push` (= deploy) when he says so.
 
 ## Open TODOs
+- **From the Piteira benchmark (2026-07-05, deferred — Endy's call):** live-video upgrade beyond the two IG Reels embeds (biggest booking-conversion lever per benchmark sources); testimonials/social-proof strip (quotes from venues played); Agenda/próximos shows section (fallback "últimos palcos" when empty); unlisted `/presskit` HTML page à la Piteira commit 401e34a (deferred here because release text + photo credits are missing and the press-kit PDF pipeline below may supersede it). Cloudflare Web Analytics = dashboard toggle, no code.
 - **"Mapa de Palco" image** (coming in a few days) — Endy will supply an updated illustrated stage plot; replace `assets/img/stageplot-ilustrado.jpg` (used both on the site Técnico section and in `/rider`). The numbered technical SVG (`stageplot.py` → `assets/stageplot.svg`) is separate — only regen it if channel numbers/positions change.
 - **Greg's photo** is lower-res (719px) — swap when a hi-res original arrives.
 - **Press-kit PDF** download — button was removed; restore once the PDF is generated (the press-kit repo's `build.py`/Playwright pipeline).
