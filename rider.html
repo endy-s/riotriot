@@ -39,6 +39,7 @@
   li{ padding:4px 0 4px 20px; position:relative; }
   li::before{ content:'▸'; color:var(--orange); position:absolute; left:0; font-weight:700; }
   li b{ color:var(--ink); }
+  li a{ color:var(--ink); }
   .muted{ color:#7a7468; }
   .tag{ display:inline-block; background:var(--ink); color:var(--lilac); font-size:11px; font-weight:700;
     padding:2px 8px; border-radius:5px; letter-spacing:1px; vertical-align:middle; }
@@ -92,6 +93,7 @@
     table{ min-width:0; }
     section, tr, .plot, .facts{ page-break-inside:avoid; }
     h2{ page-break-after:avoid; }
+    .page-break{ break-before:page; }
     .doc-head{ padding:18px 0; }
     .doc-body{ padding:18px 0; }
     .doc-foot{ background:#fff; }
@@ -106,7 +108,7 @@
     <div class="doc-head-text">
       <h1>RIDER TÉCNICO</h1>
       <div class="sub">Riot! Riot! — Paramore Cover · Florianópolis/SC</div>
-      <div class="meta">Junho/26</div>
+      <div class="meta">Dezembro/26</div>
     </div>
     <img class="doc-head-logo" src="assets/img/logo-vertical.png" alt="Riot! Riot!">
   </div>
@@ -127,52 +129,15 @@
     </section>
 
     <section>
-      <h2><span class="n">2</span> Contato de produção</h2>
-      <ul>
-        <li><b>Responsável:</b> Endy Silveira</li>
-        <li><b>WhatsApp:</b> +55 48 99903-0613</li>
-        <li><b>E-mail:</b> bandariotfloripa@gmail.com</li>
-        <li><b>Instagram:</b> @riotriot.oficial</li>
-      </ul>
+      <h2><span class="n">2</span> Mapa de palco</h2>
+      <div class="plot">
+        <img src="assets/img/stageplot-ilustrado.jpg" alt="Mapa de palco — posições dos instrumentos">
+        <div class="cap">Visão da plateia para o palco. Posições conforme o Input List.</div>
+      </div>
     </section>
 
-    <section>
-      <h2><span class="n">3</span> PA &amp; estrutura — fornecido pela contratante</h2>
-      <ul>
-        <li><b>Sistema de PA</b> profissional compatível com o local (cobertura homogênea + subgraves), operado por técnico da casa.</li>
-        <li><b>Mesa de som</b> — canais para toda a input list (<b>14</b>, ver seção 6) e envios de monitor para os in-ears (ver seção 5). Uma digital facilita o roteamento do click; se a casa não tiver, levamos a nossa.</li>
-        <li><b>Microfonação da bateria</b> — kit de mics + clamps (bumbo, caixa, toms e overheads).</li>
-        <li><b>Praticável de bateria</b> — se a casa tiver; caso contrário, levamos o nosso (comunicar com antecedência).</li>
-        <li><b>Iluminação</b> básica de palco.</li>
-      </ul>
-      <p class="muted" style="margin-top:10px">Em palcos menores, podemos tocar com a bateria sem microfonação — reduz os canais e a estrutura necessária.</p>
-    </section>
-
-    <section>
-      <h2><span class="n">4</span> Backline</h2>
-      <h3>A banda traz</h3>
-      <ul>
-        <li><b>Instrumentos e pedaleiras</b> — o sinal de guitarras e baixo sai pronto para a mesa, sem necessidade de DI da casa.</li>
-        <li><b>Microfones de voz</b> (SM58 ou similar) e pedestais (girafas).</li>
-        <li><b>Bateria (peças do baterista):</b> caixa, banco, pratos e pedal de bumbo.</li>
-        <li><b>In-ears próprios.</b></li>
-      </ul>
-      <h3>Necessário no palco <span class="combinar">(a combinar com a produção)</span></h3>
-      <ul>
-        <li><b>Bateria (demais peças):</b> bumbo, tons, surdo e estantes. <span class="muted">(própria ou fornecida)</span></li>
-        <li><b>Amplificadores:</b> 2 de guitarra + 1 de baixo, opcionais.</li>
-        <li><b>Monitores:</b> precisamos de envios de monitor da mesa para os in-ears (ver seção 5).</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2><span class="n">5</span> Monitoração</h2>
-      <p>A banda toca com <b>click</b> e usa <b>monitoração in-ear</b>. Mixamos os in-ears na passagem de som.</p>
-      <p>Precisamos de <b>envios de monitor suficientes para os in-ears</b> (idealmente 5, 1 por músico) e que o <b>click vá apenas para os in-ears — nunca para o PA</b>. Uma mesa digital resolve isso facilmente; se a casa não tiver, levamos a nossa.</p>
-    </section>
-
-    <section>
-      <h2><span class="n">6</span> Input List</h2>
+    <section class="page-break">
+      <h2><span class="n">3</span> Input List</h2>
       <div class="tw">
         <table>
           <tr><th>#</th><th>Fonte</th><th>Captação</th><th>Pedestal</th><th>+48V</th><th>Obs.</th></tr>
@@ -196,18 +161,35 @@
     </section>
 
     <section>
-      <h2><span class="n">7</span> Mapa de palco</h2>
-      <div class="plot">
-        <img src="assets/img/stageplot-ilustrado.jpg" alt="Mapa de palco — posições dos instrumentos">
-        <div class="cap">Visão da plateia para o palco. Posições conforme o Input List.</div>
-      </div>
+      <h2><span class="n">4</span> Monitoração</h2>
+      <p>Tocamos com <b>click</b> e <b>in-ear próprio</b>. Precisamos de envios de monitor para os in-ears (idealmente 5, 1 por músico), com o <b>click só nos in-ears — nunca no PA</b>. Mixamos os in-ears na passagem de som. Uma mesa digital facilita; se a casa não tiver, levamos a nossa.</p>
     </section>
 
     <section>
-      <h2><span class="n">8</span> Energia</h2>
+      <h2><span class="n">5</span> Estrutura e backline</h2>
+      <ul>
+        <li><b>Da casa:</b> PA compatível com o local (com subgraves) operado por técnico da casa, mesa com canais para toda a input list, microfonação da bateria (mics + clamps) e iluminação básica de palco.</li>
+        <li><b>A banda leva:</b> instrumentos e pedaleiras (sinal pronto para a mesa, sem DI da casa), microfones de voz (SM58 ou similar) com girafas, in-ears e as peças do baterista (caixa, banco, pratos e pedal de bumbo).</li>
+        <li><b>A combinar:</b> demais peças da bateria (bumbo, tons, surdo e estantes; nossa ou da casa), praticável de bateria (se a casa não tiver, levamos o nosso — avise com antecedência) e amplificadores (2 de guitarra + 1 de baixo, opcionais).</li>
+      </ul>
+      <p class="muted" style="margin-top:8px">Em palcos menores, podemos tocar com a bateria sem microfonação — reduz os canais e a estrutura necessária.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">6</span> Energia</h2>
       <ul>
         <li>Tomadas <b>aterradas</b> próximas ao palco — <b>mínimo 2 pontos</b>.</li>
         <li>Operamos em <b>220V</b>. Levamos nossas próprias <b>réguas/extensões</b> para distribuir no palco.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="n">7</span> Contato de produção</h2>
+      <ul>
+        <li><b>Responsável:</b> Endy Silveira</li>
+        <li><b>WhatsApp:</b> <a href="https://wa.me/5548999030613" target="_blank" rel="noopener">+55 48 99903-0613</a></li>
+        <li><b>E-mail:</b> <a href="mailto:bandariotfloripa@gmail.com">bandariotfloripa@gmail.com</a></li>
+        <li><b>Instagram:</b> <a href="https://instagram.com/riotriot.oficial" target="_blank" rel="noopener">@riotriot.oficial</a></li>
       </ul>
     </section>
 
