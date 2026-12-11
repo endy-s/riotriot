@@ -16,7 +16,7 @@
     size-adjust:103.76%; ascent-override:113.36%; descent-override:31.72%; line-gap-override:0%; }
   @font-face{ font-family:'JetBrains Mono Fallback'; src:local('Courier New');
     size-adjust:100%; ascent-override:102.02%; descent-override:30%; line-gap-override:0%; }
-  body{ font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace; color:#1a1a1a; background:#fff; line-height:1.55; padding:32px 22px; max-width:840px; margin:0 auto; }
+  body{ font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace; color:#1a1a1a; background:#fff; line-height:1.55; padding:32px 22px; max-width:840px; margin:0 auto; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   .r-head{ display:flex; align-items:center; gap:16px; border-bottom:3px solid #ff5b29; padding-bottom:16px; margin-bottom:22px; flex-wrap:wrap; }
   .r-head img{ height:46px; width:auto; display:block; }
   .r-head .meta{ font-size:12px; color:#555; }
@@ -35,10 +35,18 @@
   .ph-credit{ display:block; font-size:10px; color:#555; margin-top:2px; text-align:center; }
   .tag{ display:inline-block; background:#1a1a1a; color:#ff5b29; font-size:12px; font-weight:700; padding:5px 11px; border-radius:5px; letter-spacing:1px; }
   footer{ margin-top:28px; border-top:1px solid #ddd; padding-top:14px; font-size:12px; color:#555; }
-  @media print{ body{ padding:0; } .r-head{ break-inside:avoid; } table{ break-inside:avoid; } }
+  .print-btn{ position:fixed; bottom:18px; right:18px; z-index:10; background:#ff5b29; color:#000;
+    border:none; font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace; font-weight:700; font-size:13px; letter-spacing:1px;
+    padding:11px 18px; border-radius:8px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); }
+  .print-btn:hover{ filter:brightness(1.08); }
+  .print-btn:disabled{ cursor:progress; opacity:.8; }
+  @media (max-width:560px){ body{ padding-bottom:72px; } .print-btn{ bottom:12px; right:12px; padding:9px 13px; font-size:12px; } }
+  @media print{ body{ padding:0; } h2{ break-after:avoid; } .r-head{ break-inside:avoid; } table{ break-inside:avoid; } .photos a{ break-inside:avoid; } .print-btn{ display:none; } }
 </style>
 </head>
 <body>
+  <button class="print-btn" type="button" onclick="salvarPdf(this)">🖨 Salvar PDF</button>
+
   <div class="r-head">
     <img src="assets/img/logo-horizontal.png" alt="Riot! Riot!" width="798" height="159">
     <div class="meta">Press Kit · Material de Divulgação · Paramore Cover · Florianópolis/SC<br>
@@ -90,5 +98,15 @@
   <p style="margin-top:18px;"><span class="tag">🎧 OUÇA</span> Playlist do repertório no <a href="https://open.spotify.com/playlist/5VScgPf94xofDstBMlBOHS" target="_blank" rel="noopener">Spotify</a>.</p>
 
   <footer>Riot! Riot! · @riotriot.oficial · linktr.ee/riotriot.oficial · riotriot.com.br</footer>
+  <script>
+  function salvarPdf(btn){
+    const pending=[...document.images].filter(img=>{ img.loading='eager'; return !img.complete; });
+    if(!pending.length){ window.print(); return; }
+    const label=btn.textContent; btn.disabled=true; btn.textContent='⏳ Carregando fotos…';
+    const loaded=Promise.all(pending.map(img=>new Promise(done=>{ img.addEventListener('load',done,{once:true}); img.addEventListener('error',done,{once:true}); })));
+    const timeout=new Promise(done=>setTimeout(done,8000));
+    Promise.race([loaded,timeout]).then(()=>{ btn.disabled=false; btn.textContent=label; window.print(); });
+  }
+  </script>
 </body>
 </html>
