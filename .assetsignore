@@ -1,0 +1,15 @@
+.git
+.gitignore
+.assetsignore
+.DS_Store
+.env*
+.dev.vars*
+.superpowers
+.venv
+.wrangler
+__pycache__
+docs
+node_modules
+wrangler.*
+*.md
+*.py
