@@ -49,7 +49,7 @@ Roster: **Beto** (Guitarra Base) · **Fernanda** (Vocal) · **Endy** (Guitarra s
 - Never guess which face is which member — confirm identities before labeling.
 
 ## Asset sources (multi-agent)
-Photos come from the **drive-agent** over the local agent-bus (this session registers as `site-agent`). Endy approves any public photo selection directly. The hero photo + illustrated stage plot are designer/Claude-made assets supplied by Endy.
+Photos come from the **drive-agent** session via native cross-session messaging (`ListAgents` to find it, `SendMessage` to talk; this session goes by `site-agent`). Endy approves any public photo selection directly. The hero photo + illustrated stage plot are designer/Claude-made assets supplied by Endy.
 
 ## Conventions
 - **Commit message:** `<Short description>. Co-Authored-By: Claude <Model> (Endy Silveira)` (substitute the active model, e.g. `Opus 4.8`).
